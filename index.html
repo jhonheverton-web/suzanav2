@@ -141,10 +141,8 @@ footer b{color:#aeb7c2;display:block;margin-bottom:6px;letter-spacing:.06em}
  <div class="visual">
   
   <div class="bo">
-   <div class="bar"><span><i></i><i></i><i></i></span><span>Indicador de Retração · Leitura do gráfico</span></div>
-   <div class="top"><span class="as">EUR/USD (OTC)</span><span class="tm" id="bot">00:59</span><span class="py">87%</span></div>
-   <canvas id="boc"></canvas>
-   <div class="bt"><div>ATIVO<b>EUR/USD</b></div><div>TIME FRAME<b>M1</b></div><div>RETORNO<b>87%</b></div><div class="up"><b>▲ COMPRA</b></div><div class="dn"><b>▼ VENDA</b></div><div>EXPIRAÇÃO<b>1 MIN</b></div><div class="ent" id="boe">RETRAÇÃO IDENTIFICADA · COMPRA ▲</div></div>
+   <div class="bar"><span><i></i><i></i><i></i></span><span>Suzana Trader · Operação real</span></div>
+   <video src="img/op.mp4?v=1" poster="img/op.jpg?v=1" autoplay muted loop playsinline preload="auto" disablepictureinpicture style="display:block;width:100%;height:auto;pointer-events:none"></video>
   </div>
  </div>
 </div></div>
@@ -222,18 +220,6 @@ footer b{color:#aeb7c2;display:block;margin-bottom:6px;letter-spacing:.06em}
  q.querySelector('.n').onclick=function(){track();setTimeout(function(){var w=window.etrkWaLink;location.href=w?w('cta'):'https://chat.whatsapp.com/JBlkn5fXoqOH5PUB2efqf2'},300)};
 })();
 </script>
-<script>(function(){var c=document.getElementById('boc');if(!c)return;var x=c.getContext('2d'),d=[],p=1.08420,W,H,dpr=Math.min(2,window.devicePixelRatio||1),N=34,t=59,mk=[];
-function sz(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
-function nc(o){var tr=Math.sin(d.length/6)*0.00012,cl=o+tr+(Math.random()-.5)*0.00030;return{o:o,c:cl,h:Math.max(o,cl)+Math.random()*0.00012,l:Math.min(o,cl)-Math.random()*0.00012}}
-for(var i=0;i<N;i++){var k=nc(p);d.push(k);p=k.c}
-function draw(){x.clearRect(0,0,W,H);var hi=-1e9,lo=1e9;d.forEach(function(k){hi=Math.max(hi,k.h);lo=Math.min(lo,k.l)});var pad=(hi-lo)*.15;hi+=pad;lo-=pad;var y=function(v){return 10+(hi-v)/(hi-lo)*(H-20)},cw=(W-60)/N;
-x.strokeStyle='rgba(255,255,255,.05)';x.lineWidth=1;for(var g=1;g<5;g++){x.beginPath();x.moveTo(0,H*g/5);x.lineTo(W,H*g/5);x.stroke()}
-d.forEach(function(k,i){var cx=i*cw+cw/2,up=k.c>=k.o,col=up?'#00c853':'#ff3b3b';x.strokeStyle=col;x.fillStyle=col;x.beginPath();x.moveTo(cx,y(k.h));x.lineTo(cx,y(k.l));x.stroke();var t1=y(Math.max(k.o,k.c)),b1=y(Math.min(k.o,k.c));x.fillRect(cx-cw*.33,t1,cw*.66,Math.max(1.5,b1-t1))});
-var L=d[d.length-1],ly=y(L.c);x.setLineDash([5,5]);x.strokeStyle='rgba(255,255,255,.35)';x.beginPath();x.moveTo(0,ly);x.lineTo(W-58,ly);x.stroke();x.setLineDash([]);
-x.fillStyle=L.c>=L.o?'#00c853':'#ff3b3b';x.fillRect(W-58,ly-10,56,20);x.fillStyle='#000';x.font='bold 11px Inter,sans-serif';x.fillText(L.c.toFixed(5),W-55,ly+4);
-mk.forEach(function(m){var i=m.i-(m.base-d.length);if(i<0)return;var k=d[i];if(!k)return;var cx=i*cw+cw/2,yy=y(k.l)+16;x.fillStyle='#00ff00';x.beginPath();x.moveTo(cx,yy-10);x.lineTo(cx-7,yy);x.lineTo(cx+7,yy);x.closePath();x.fill();x.font='bold 10px Inter,sans-serif';x.fillText('ENTRADA',cx-22,yy+13)})}
-function tick(){var L=d[d.length-1];var nc2=L.c+(Math.random()-.5)*0.00008;L.c=nc2;L.h=Math.max(L.h,nc2);L.l=Math.min(L.l,nc2);t--;if(t<0){t=59;var k=nc(L.c);d.push(k);d.shift();mk.forEach(function(m){m.i--});mk=mk.filter(function(m){return m.i>=0});var n=d.length;if(d[n-3].c<d[n-3].o&&d[n-2].c<d[n-2].o){mk.push({i:n-1,base:n})}}
-document.getElementById('bot').textContent='00:'+(t<10?'0':'')+t;draw()}
-sz();mk.push({i:N-6,base:N});draw();setInterval(tick,180);window.addEventListener('resize',function(){sz();draw()})})();</script>
+<script>(function(){var v=document.querySelector('.bo video');if(!v)return;v.muted=true;function p(){if(v.paused){var r=v.play();if(r&&r.catch)r.catch(function(){})}}p();['touchstart','scroll','click'].forEach(function(e){addEventListener(e,p,{passive:true})});document.addEventListener('visibilitychange',function(){if(!document.hidden)p()})})();</script>
 </body>
 </html>
